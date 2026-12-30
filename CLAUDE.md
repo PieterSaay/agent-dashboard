@@ -11,10 +11,10 @@ Flow: n8n → `POST /webhook/agent-event` → relay → SSE on `/events` → das
 
 ## Commands
 From `server/`:
-- `cp .env.example .env`, then set `WEBHOOK_SECRET`
 - `npm install`: once per clone
 - `npm run dev`: relay on http://localhost:4000, health check on `/health`
 - `npm run build`, `npm start`
+- `node --env-file=.env dist/index.js`: runs the built relay with the settings from `.env`
 
 From `dashboard/`:
 - `npm install`: once per clone
@@ -29,6 +29,7 @@ There are no automated tests yet.
 - API keys and the webhook secret live in n8n credentials or `.env`, never in the workflow file.
 
 ## Gotchas
+- `npm run dev` and `npm start` don't load `server/.env`, so a `WEBHOOK_SECRET` in that file is ignored. Use the `--env-file` command above.
 - `/events` has no login. CORS only limits browsers, so put the relay behind a proxy with authentication before exposing it.
 - The n8n workflow had not been tested in a real n8n when its README was written.
 
