@@ -17,6 +17,11 @@ cp .env.example .env   # set WEBHOOK_SECRET before exposing this beyond localhos
 npm run dev
 ```
 
+The relay reads `.env` from the folder it starts in. Variables that are already
+set in the environment win over the file.
+
+Run the tests with `npm test`.
+
 Health check: `curl http://localhost:4000/health`
 
 ## Sending events

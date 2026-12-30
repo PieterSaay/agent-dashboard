@@ -6,6 +6,14 @@ import express, { type Request, type Response } from "express";
 import type { Agent, AgentEvent, LogEntry, Task } from "./types.js";
 import { parseAgentEvent } from "./types.js";
 
+// Settings come from .env in the current folder, if there is one. Variables
+// that are already set in the environment win over the file.
+try {
+  process.loadEnvFile();
+} catch (err) {
+  if ((err as NodeJS.ErrnoException).code !== "ENOENT") throw err;
+}
+
 const PORT = Number(process.env.PORT ?? 4000);
 const WEBHOOK_SECRET = process.env.WEBHOOK_SECRET;
 const CORS_ORIGIN = process.env.CORS_ORIGIN ?? "*";

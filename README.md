@@ -27,7 +27,7 @@ flowchart LR
 
 ## Try it without any setup
 
-You need Node.js. The dashboard shows three simulated agents until you connect a relay.
+You need Node.js 22 or newer. The dashboard shows three simulated agents until you connect a relay.
 
 ```bash
 cd dashboard
@@ -87,17 +87,10 @@ Import `n8n/agent-dashboard-demo.json` and follow the [n8n instructions](n8n/REA
 
 ## Before you use it outside your own computer
 
-- **Set a secret.** Copy `server/.env.example` to `server/.env` and fill in `WEBHOOK_SECRET`. `npm run dev` and `npm start` don't read `.env`, so start the relay like this instead:
-
-  ```bash
-  cd server
-  npm run build
-  node --env-file=.env dist/index.js
-  ```
-
-  The relay warns `WEBHOOK_SECRET not set` at startup if it is still open.
+- **Set a secret.** Copy `server/.env.example` to `server/.env`, fill in `WEBHOOK_SECRET` and restart the relay. Senders must then add the header `Authorization: Bearer <secret>`. The relay warns `WEBHOOK_SECRET not set` at startup if it is still open.
+- **Check the dashboard's address.** `CORS_ORIGIN` in the same file must match the address you open the dashboard on.
 - **Keep it private.** The secret only protects sending events. Anyone who can reach `/events` can read everything the agents report, so keep the relay on a home network or VPN.
 
 ## Status
 
-A working prototype. There are no automated tests yet.
+A working prototype. The relay has tests (`npm test` in `server/`); the dashboard has none yet.
