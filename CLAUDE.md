@@ -1,4 +1,4 @@
-# Agent Dashboard (repo: my-business)
+# Agent Dashboard
 
 Live dashboard for watching several AI agents work. n8n, or another orchestrator, posts events to a relay, which passes them to the dashboard.
 
